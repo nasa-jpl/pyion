@@ -39,7 +39,7 @@ jobs:
       ion_tag: ${{ steps.pin.outputs.ion_tag }}
       release_tag: ${{ steps.pin.outputs.release_tag }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Read ION pin and derive the release tag
         id: pin
         run: |
@@ -54,10 +54,10 @@ jobs:
       CONTAINER_ENGINE: docker
       ION_TAG: ${{ needs.pin.outputs.ion_tag }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Build wheels in manylinux_2_28
         run: scripts/build_wheels.sh "$ION_TAG" dist
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: wheels
           path: dist/
@@ -69,8 +69,8 @@ jobs:
       CONTAINER_ENGINE: docker
       ION_TAG: ${{ needs.pin.outputs.ion_tag }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v8
         with:
           name: wheels
           path: dist/
@@ -96,8 +96,8 @@ jobs:
       RELEASE_TAG: ${{ needs.pin.outputs.release_tag }}
       PR_NUMBER: ${{ github.event.pull_request.number }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v8
         with:
           name: wheels
           path: dist/
@@ -129,8 +129,8 @@ jobs:
       ION_TAG: ${{ needs.pin.outputs.ion_tag }}
       RELEASE_TAG: ${{ needs.pin.outputs.release_tag }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v8
         with:
           name: wheels
           path: dist/
